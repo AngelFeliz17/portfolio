@@ -9,6 +9,9 @@ const Education = () => {
     'Statistics',
     'Database Systems',
     'Data Visualization',
+    'Networking',
+    'Artificial Intelligence',
+    'Design & Analysis of Algorithms',
   ]
 
   return (

@@ -33,6 +33,7 @@ import {
   SiTableau,
   SiPytorch,
   SiNextdotjs,
+  SiJupyter,
 } from 'react-icons/si'
 import Reveal from './Reveal'
 
@@ -48,6 +49,7 @@ const categories = [
       { label: 'Pandas', icon: SiPandas },
       { label: 'NumPy', icon: SiNumpy },
       { label: 'Scikit-learn', icon: SiScikitlearn },
+      { label: 'Jupyter', icon: SiJupyter },
     ],
   },
   {

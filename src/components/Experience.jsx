@@ -1,6 +1,7 @@
 import React from 'react'
 import { FaMapMarkerAlt } from 'react-icons/fa'
 import Reveal from './Reveal'
+import RichText from './RichText'
 
 const roles = [
   {
@@ -11,9 +12,9 @@ const roles = [
     current: true,
     tech: ['Python', 'CatBoost', 'Scikit-learn', 'SQL', 'Tableau'],
     bullets: [
-      'Develop a CatBoost classification model in Python using 10,000+ annual applicant records to predict student enrollment likelihood based on admissions timing, residency, FAFSA completion, campus visits, and academic program data, supporting recruitment and enrollment forecasting.',
-      'Analyze longitudinal ALEKS placement and course-performance data to identify discrepancies between placement results and student outcomes, comparing recent cohorts with historical trends to investigate potential AI-assisted testing and placement-integrity concerns.',
-      'Build and maintain 50+ Tableau dashboards, integrating data from 10+ sources to track institutional KPIs and support enrollment forecasting, budget planning, and resource allocation.',
+      'Developed a **CatBoost model** using 20,000+ applicant records to predict enrollment likelihood (**0.93 AUC**), generating enrollment forecasts used by the University President and senior leadership for **annual budget planning**.',
+      'Analyzed 5,100+ course enrollments using cross-validated **logistic regression**, finding high school GPA predicted passing better than ALEKS (**AUC 0.83–0.91 vs. 0.43–0.67**), informing leadership’s placement-test contract renewal decision.',
+      'Build and maintain **15+ Tableau dashboards**, integrating data from **10+ sources** to track institutional **KPIs** and support enrollment forecasting, budget planning, and resource allocation.',
     ],
   },
   {
@@ -24,33 +25,22 @@ const roles = [
     current: true,
     tech: ['Python', 'R', 'Excel'],
     bullets: [
-      'Analyze 8,000+ student records using Python and R to identify performance trends over time, helping academic advisors develop targeted student-support and intervention strategies.',
-      'Validate and reconcile 400+ student records weekly across multiple source files, identifying incomplete or conflicting information before submission.',
-      'Maintain 98% data accuracy, reducing downstream corrections and improving the reliability of institutional records.',
+      'Analyze **8,000+ student records** using Python and R to identify performance trends over time, helping academic advisors develop targeted student-support and intervention strategies.',
+      'Validate and reconcile **400+ student records weekly** across multiple source files, identifying incomplete or conflicting information before submission.',
+      'Maintain **98% data accuracy**, reducing downstream corrections and improving the reliability of institutional records.',
     ],
   },
   {
-    title: 'Data Analyst & Software Engineer Intern',
+    title: 'Software Engineer Intern',
     org: 'Advance Iowa',
     location: 'Cedar Falls, Iowa',
     period: 'Jun 2026 – Aug 2026',
     current: false,
-    tech: ['TypeScript', 'Next.js', 'PostgreSQL', 'Python', 'Tableau'],
+    tech: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma'],
     bullets: [
-      'Cleaned, transformed, and integrated 70,000+ business records from four public and commercial sources using Excel, creating an analysis-ready dataset covering all 99 Iowa counties.',
-      'Developed 10+ interactive Tableau dashboards and county-level heat maps that enabled stakeholders to analyze regional business-succession trends and guide strategic planning.',
-      'Built an internal tracking and reporting system that automatically generates annual Excel and PDF reports, reducing manual data entry by 80% and saving 3 hours per day.',
-    ],
-  },
-  {
-    title: 'Backend Development Intern',
-    org: 'VOPM Skunkworks',
-    location: 'Santo Domingo, Dominican Republic',
-    period: 'Sept 2023 – Nov 2023',
-    current: false,
-    bullets: [
-      'Built Python and SQLite backend tools that tracked system events across services, replacing manual log review by the engineering team.',
-      'Developed Cypress end-to-end tests covering critical application workflows, reducing manual QA effort by 30%.',
+      'Built **Milestone**, a full-stack engagement-tracking platform using **Next.js, NestJS, PostgreSQL, and Prisma**, centralizing Advance Iowa’s organizational contacts, business engagements, and program records.',
+      'Automated annual **Excel and PDF reports** with fiscal-year filtering, client deduplication, and county-level aggregation, reducing manual data entry by **80%** and saving **3 hours per day**.',
+      'Developed **interactive dashboards** displaying monthly activity, program performance, and **engagement trends**, enabling staff to monitor outreach and prepare fiscal-year summaries.',
     ],
   },
 ]
@@ -62,7 +52,7 @@ const Experience = () => {
         <p className="section-kicker">Experience</p>
         <h2 className="section-title mb-4">Data & internships</h2>
         <p className="text-ink-500 max-w-2xl mb-12">
-          From institutional analytics to production backend tooling&mdash;focused on clean data
+          From institutional analytics to full-stack engineering&mdash;focused on clean data
           pipelines, dashboards, and measurable outcomes.
         </p>
 
@@ -101,7 +91,7 @@ const Experience = () => {
                   {job.bullets.map((b) => (
                     <li key={b} className="flex gap-3">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{b}</span>
+                      <span><RichText text={b} /></span>
                     </li>
                   ))}
                 </ul>

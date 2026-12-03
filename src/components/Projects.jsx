@@ -4,9 +4,9 @@ import { SiTableau } from 'react-icons/si'
 import Reveal from './Reveal'
 import TiltCard from './TiltCard'
 import ProjectModal from './ProjectModal'
+import RichText from './RichText'
 import studentMarketplaceImg from '../assets/projects/pantherx.webp'
 import socialMediaImg from '../assets/projects/social-media.webp'
-import posSystemImg from '../assets/projects/pos-system.svg'
 import animalFootprintsImg from '../assets/projects/animal-footprints.svg'
 
 const projects = [
@@ -14,8 +14,10 @@ const projects = [
     title: 'Animal Footprint Analysis',
     status: 'In progress',
     period: 'Sep 2026 – Present',
-    description:
-      'Undergraduate machine learning research developing deep learning models to classify and analyze animal footprints for paleontological research using computer vision and style transfer. Building training datasets from online imagery and experimentally generated footprints across snow and soil.',
+    bullets: [
+      'Develop **deep learning models** to **classify** and **analyze** animal footprints for paleontological research using **computer vision** and **style transfer**.',
+      'Build training **datasets** from online imagery and experimentally generated footprints across snow and soil.',
+    ],
     tech: ['PyTorch', 'Deep Learning', 'Computer Vision', 'Style Transfer'],
     github: null,
     demo: null,
@@ -26,18 +28,25 @@ const projects = [
     title: 'PantherX — Student Marketplace',
     status: 'Shipped',
     period: 'Jul 2026',
-    description:
-      'Full-stack marketplace with secure authentication and relational data models supporting 100+ registered users. Backend services containerized with Docker for scalable deployment, plus an admin dashboard that turns marketplace data into interactive KPIs and charts for tracking user growth, listing activity, engagement, and reported content.',
+    bullets: [
+      'Built a full-stack marketplace using Next.js, NestJS, PostgreSQL, Docker, and Prisma, with secure authentication and relational data models supporting **100+ registered users**.',
+      'Engineered **RESTful APIs** and relational database models using **NestJS, PostgreSQL, and Prisma**, implementing secure authentication, university-email verification, and role-based moderation.',
+      'Developed an admin dashboard that transforms marketplace data into interactive **KPIs** and **charts**, allowing administrators to track user growth, listing activity, engagement, and reported content.',
+    ],
     tech: ['Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Docker'],
     github: 'https://github.com/AngelFeliz17/student_marketplace',
     demo: 'https://pantherx.vercel.app',
     image: studentMarketplaceImg,
   },
   {
-    title: 'Social Media Platform',
+    title: 'BestSocialApp — Social Media Platform',
     status: 'Shipped',
-    description:
-      'Full-stack social app with JWT auth, protected routes, Cloudinary media, real-time notifications for likes and comments, and OpenAI for image descriptions and content analysis.',
+    period: 'Jun 2026',
+    bullets: [
+      'Built and deployed a **full-stack social media** platform supporting user authentication, profiles, posts, comments, likes, follower relationships, and media sharing.',
+      'Integrated **OpenAI vision** capabilities to analyze uploaded images and automatically generate post captions, connecting a **React/TypeScript** frontend to an **Express API**.',
+      'Developed **REST APIs** with **Express** and **MongoDB/Mongoose**, implementing **JWT** authentication, **bcrypt password hashing, Cloudinary media storage**, and user-generated content management.',
+    ],
     tech: [
       'React',
       'TypeScript',
@@ -52,16 +61,6 @@ const projects = [
     github: 'https://github.com/AngelFeliz17/BestSocialApp',
     demo: 'https://best-social-app.vercel.app/',
     image: socialMediaImg,
-  },
-  {
-    title: 'Point of Sale (POS) System',
-    status: 'Shipped',
-    description:
-      'Sales and inventory system with CRUD for products, categories, and transactions; real-time stock updates and sales reporting for business insights.',
-    tech: ['TypeScript', 'TypeORM', 'MySQL', 'Tailwind CSS'],
-    github: null,
-    demo: null,
-    image: posSystemImg,
   },
 ]
 
@@ -154,7 +153,7 @@ const Projects = () => {
                     <p className="mt-2 text-xs text-ink-400">{project.period}</p>
                   )}
                   <p className="text-ink-500 leading-relaxed mt-2 text-sm line-clamp-3 flex-1">
-                    {project.description}
+                    <RichText text={project.bullets?.[0] ?? project.description} />
                   </p>
                   <div className="flex flex-wrap gap-1.5 mt-4">
                     {project.tech.slice(0, 4).map((tech) => (

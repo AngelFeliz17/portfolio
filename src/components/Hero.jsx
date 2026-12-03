@@ -1,7 +1,7 @@
 import React from 'react'
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowDown } from 'react-icons/fa'
 import { SiTableau } from 'react-icons/si'
-import resumeUrl from '../assets/angel-feliz-data-science-resume.pdf'
+import dataResumeUrl from '../assets/angel-feliz-data-science-resume.pdf'
 
 const Hero = () => {
   return (
@@ -35,8 +35,8 @@ const Hero = () => {
             <a href="#contact" className="btn-secondary">
               Get in touch
             </a>
-            <a href={resumeUrl} download="Angel Feliz - Data Science Resume.pdf" className="btn-secondary">
-              Download resume
+            <a href={dataResumeUrl} download="Angel Feliz - Data Science Resume.pdf" className="btn-secondary">
+              Data science resume
             </a>
           </div>
 

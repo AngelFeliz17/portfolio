@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { FaGithub, FaExternalLinkAlt, FaTimes } from 'react-icons/fa'
+import RichText from './RichText'
 
 const ProjectModal = ({ project, onClose }) => {
   useEffect(() => {
@@ -62,7 +63,18 @@ const ProjectModal = ({ project, onClose }) => {
           {project.period && (
             <p className="mt-2 text-sm text-ink-400">{project.period}</p>
           )}
-          <p className="text-ink-500 leading-relaxed mt-4">{project.description}</p>
+          {project.bullets ? (
+            <ul className="mt-4 space-y-3 text-ink-500 leading-relaxed">
+              {project.bullets.map((b) => (
+                <li key={b} className="flex gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span><RichText text={b} /></span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-ink-500 leading-relaxed mt-4">{project.description}</p>
+          )}
 
           <div className="flex flex-wrap gap-2 mt-6">
             {project.tech.map((tech) => (
